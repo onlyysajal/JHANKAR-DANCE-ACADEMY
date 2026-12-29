@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -54,7 +55,7 @@ export default async function ClassDetailPage({
           className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-white/65 transition hover:text-[#E6B85C]"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back To Programs
+          Back To Classes
         </Link>
 
         <div className="mt-10 grid items-center gap-12 lg:grid-cols-12">
@@ -128,26 +129,19 @@ export default async function ClassDetailPage({
           </div>
 
           <div className="lg:col-span-6">
-            <div className="micro-grid-dark relative flex aspect-[4/5] w-full flex-col items-center justify-center overflow-hidden rounded-[2rem] border border-white/12 bg-[#0D0B17] p-8 text-center shadow-[0_32px_90px_-24px_rgba(0,0,0,0.9)]">
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2rem] border border-white/12 bg-[#0D0B17] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.9)]">
+              <Image
+                src={program.image}
+                alt={`${program.title} class at Jhankar Dance Academy Kanpur`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 48vw"
+                className="object-cover object-top"
+              />
               <div
                 aria-hidden="true"
-                className="pointer-events-none h-56 w-56 rounded-full opacity-40 blur-[70px]"
-                style={{ backgroundColor: program.accentHex }}
+                className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${program.gradientClass}`}
               />
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-10">
-                <span
-                  className="font-display text-[clamp(4.5rem,11vw,8rem)] font-extrabold leading-none opacity-90"
-                  style={{ color: program.accentHex }}
-                >
-                  {program.slug === 'dance' ? '01' : program.slug === 'zumba' ? '02' : '03'}
-                </span>
-                <p className="mt-4 font-display text-2xl font-bold uppercase tracking-[0.22em] text-white">
-                  {program.title}
-                </p>
-                <p className="mt-2 max-w-xs text-xs uppercase tracking-[0.24em] text-white/55">
-                  Jhankar Dance Academy • Kanpur
-                </p>
-              </div>
             </div>
           </div>
         </div>

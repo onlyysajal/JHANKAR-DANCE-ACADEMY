@@ -95,9 +95,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Giant Edge-to-Edge Portfolio Footer Wordmark */}
-        <div className="mt-16 overflow-hidden border-y border-white/10 py-6 text-center">
-          <p className="font-display text-[clamp(2.4rem,10.5vw,9.5rem)] font-extrabold uppercase leading-[0.9] tracking-[0.06em] text-gradient-aurora select-none">
+        {/* Giant Edge-to-Edge Portfolio Footer Wordmark (padded so final R never clips) */}
+        <div className="mt-16 border-y border-white/10 px-4 py-6 text-center">
+          <p className="inline-block px-3 font-display text-[clamp(2.1rem,9.4vw,8.8rem)] font-extrabold uppercase leading-[0.95] tracking-[0.04em] text-gradient-aurora select-none">
             JHANKAR
           </p>
         </div>

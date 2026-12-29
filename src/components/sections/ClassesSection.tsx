@@ -1,17 +1,18 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2, Flame, X } from 'lucide-react';
 import { ACADEMY_CLASSES, type AcademyClass } from '@/config/classes';
-import { LivingProgramCanvas } from '@/components/ui/LivingProgramCanvas';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { SectionTransition } from '@/components/ui/SectionTransition';
 
 /**
- * Monumental Alternating Portfolio Showcase Bands for Dance, Zumba & Gymnastics
- * Features 60fps LIVING generative Canvas2D motion art — zero AI images, nonstop energy!
+ * High-Impact Alternating Dance, Zumba & Gymnastics Classes Showcase
+ * Displays crisp dance, fitness & gymnastics photography with smooth hover zoom
+ * (zero coding/physics waves or atom graphics!).
  */
 export function ClassesSection() {
   const [activeModal, setActiveModal] = useState<AcademyClass | null>(null);
@@ -30,32 +31,27 @@ export function ClassesSection() {
       id="classes"
       className="relative scroll-mt-20 overflow-x-clip bg-[#0B0914] py-28 sm:py-36"
     >
-      <div
-        aria-hidden="true"
-        className="animate-aurora-slow pointer-events-none absolute left-1/2 top-0 h-[420px] w-[760px] -translate-x-1/2 rounded-full bg-violet-700/18 blur-[150px]"
-      />
-
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Heading */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#22E58A]">
               <Flame className="h-3.5 w-3.5" />
-              Selected Disciplines
+              Train With Us
             </p>
             <h2 className="mt-4 font-display text-[clamp(2.3rem,5.2vw,4.5rem)] uppercase leading-[0.94] tracking-[-0.03em] text-white">
               <span className="font-light text-white/75">OUR </span>
-              <span className="font-extrabold">PROGRAMS</span>
+              <span className="font-extrabold">CLASSES</span>
               <span className="text-[#22E58A]">.</span>
             </h2>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-[#A6A0B8]">
-            Living interactive rhythm visualizations paired with structured studio training in
-            Kanpur.
+            Dance, Zumba, and Gymnastics batches in Kanpur — pick your style and step onto the
+            floor.
           </p>
         </div>
 
-        {/* 3 Alternating Editorial Showcase Rows */}
+        {/* 3 Alternating Editorial Class Showcase Rows */}
         <div className="mt-16 space-y-8">
           {ACADEMY_CLASSES.map((item, idx) => {
             const reversed = idx % 2 === 1;
@@ -69,29 +65,31 @@ export function ClassesSection() {
             return (
               <motion.article
                 key={item.slug}
-                initial={{ y: 32 }}
+                initial={{ y: 28 }}
                 whileInView={{ y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
                 className={`group grid items-center gap-8 overflow-hidden rounded-[2.2rem] border border-white/10 bg-gradient-to-br ${bgTint} p-6 transition-colors duration-300 hover:border-white/25 sm:p-9 lg:grid-cols-12 lg:gap-12`}
               >
-                {/* Living 60fps Canvas Motion Art Panel */}
+                {/* Real Dance / Zumba / Gymnastics Visual Panel */}
                 <div
-                  className={`relative h-[280px] overflow-hidden rounded-[1.6rem] border border-white/10 bg-black/35 sm:h-[340px] lg:col-span-6 ${
+                  className={`relative aspect-[4/3] w-full overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0B0B12] sm:aspect-[16/11] lg:col-span-6 ${
                     reversed ? 'lg:order-2' : 'lg:order-1'
                   }`}
                 >
-                  <div className="micro-grid-dark pointer-events-none absolute inset-0 opacity-70" />
+                  <Image
+                    src={item.image}
+                    alt={`${item.title} class at Jhankar Dance Academy Kanpur`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 48vw"
+                    className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full opacity-35 blur-[65px] transition-opacity duration-500 group-hover:opacity-60"
-                    style={{ backgroundColor: item.accentHex }}
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"
                   />
-                  <div className="relative z-10 h-full w-full">
-                    <LivingProgramCanvas variant={item.slug} />
-                  </div>
-                  <div className="pointer-events-none absolute inset-x-5 bottom-4 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.22em] text-white/60">
-                    <span>Live Motion Visual</span>
+                  <div className="pointer-events-none absolute inset-x-5 bottom-4 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.22em] text-white/85">
+                    <span>Jhankar Studio</span>
                     <span style={{ color: item.accentHex }}>0{idx + 1} / 03</span>
                   </div>
                 </div>
@@ -146,7 +144,7 @@ export function ClassesSection() {
                       href={`/classes/${item.slug}`}
                       className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70 transition hover:text-[#22E58A]"
                     >
-                      Open Program Page →
+                      Full Class Page →
                     </Link>
                   </div>
                 </div>
@@ -229,7 +227,7 @@ export function ClassesSection() {
                   onClick={() => setActiveModal(null)}
                   className="rounded-full border border-white/15 px-5 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-white/80 hover:border-white/40 hover:text-white"
                 >
-                  Full Program Page
+                  Full Class Page
                 </Link>
               </div>
             </motion.div>
