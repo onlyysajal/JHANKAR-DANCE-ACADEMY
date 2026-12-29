@@ -38,11 +38,13 @@ export function AboutSection() {
 
       <div
         aria-hidden="true"
-        className="animate-aurora pointer-events-none absolute -left-24 top-20 h-96 w-96 rounded-full bg-violet-700/20 blur-[130px]"
+        className="pointer-events-none absolute -left-24 top-20 h-96 w-96 rounded-full opacity-55"
+        style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.28) 0%, transparent 70%)' }}
       />
       <div
         aria-hidden="true"
-        className="animate-aurora-slow pointer-events-none absolute -right-24 bottom-12 h-80 w-80 rounded-full bg-[#22E58A]/12 blur-[120px]"
+        className="pointer-events-none absolute -right-24 bottom-12 h-80 w-80 rounded-full opacity-55"
+        style={{ background: 'radial-gradient(circle, rgba(34,229,138,0.2) 0%, transparent 70%)' }}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">

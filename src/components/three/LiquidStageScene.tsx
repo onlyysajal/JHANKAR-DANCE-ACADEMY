@@ -10,175 +10,106 @@ function seededRand(seed: number): number {
 }
 
 /**
- * Showstopping Organic Liquid-Chrome + Iridescent Glass Sculpture
- * Real-time sinusoidal vertex displacement reacts smoothly to rhythm time,
- * cursor position, and vertical scroll progress.
+ * Ultra-smooth 60-120fps 3D Orbital Sculpture (ZERO per-frame vertex math,
+ * ZERO transmission double-pass — silky smooth on every laptop and phone!).
  */
-function LiquidSculpture({ isMobile }: { isMobile: boolean }) {
+function SmoothOrbitalRings({ isMobile }: { isMobile: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
-  const blobRef = useRef<THREE.Mesh>(null);
-  const wireRef = useRef<THREE.Mesh>(null);
   const ringARef = useRef<THREE.Mesh>(null);
   const ringBRef = useRef<THREE.Mesh>(null);
   const ringCRef = useRef<THREE.Mesh>(null);
-  const beadRef = useRef<THREE.Mesh>(null);
+  const beadARef = useRef<THREE.Mesh>(null);
+  const beadBRef = useRef<THREE.Mesh>(null);
   const { pointer } = useThree();
-
-  const basePositions = useMemo(() => {
-    const detail = isMobile ? 3 : 5;
-    const g = new THREE.IcosahedronGeometry(1.58, detail);
-    const arr = new Float32Array(g.attributes.position.array);
-    g.dispose();
-    return arr;
-  }, [isMobile]);
-
-  const geometry = useMemo(() => {
-    const detail = isMobile ? 3 : 5;
-    return new THREE.IcosahedronGeometry(1.58, detail);
-  }, [isMobile]);
-
-  useEffect(() => {
-    return () => {
-      geometry.dispose();
-    };
-  }, [geometry]);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const t = state.clock.getElapsedTime();
-    const scrollY = typeof window !== 'undefined' ? window.scrollY : 0;
-    const progress = Math.min(scrollY / 950, 1);
-
-    // Living harmonic wave morphing on vertices
-    const pos = geometry.attributes.position as THREE.BufferAttribute;
-    const arr = pos.array as Float32Array;
-    const amp = 0.16 + Math.abs(pointer.x) * 0.06 + progress * 0.08;
-
-    for (let i = 0; i < arr.length; i += 3) {
-      const bx = basePositions[i];
-      const by = basePositions[i + 1];
-      const bz = basePositions[i + 2];
-
-      const wave =
-        Math.sin(bx * 2.2 + t * 1.45) *
-          Math.cos(by * 2.0 + t * 1.15) *
-          Math.sin(bz * 2.1 - t * 1.25) *
-          amp +
-        Math.sin((bx + by) * 3.4 - t * 2.1) * (amp * 0.25);
-
-      const scale = 1 + wave;
-      arr[i] = bx * scale;
-      arr[i + 1] = by * scale;
-      arr[i + 2] = bz * scale;
-    }
-    pos.needsUpdate = true;
-    geometry.computeVertexNormals();
 
     if (groupRef.current) {
-      const targetRotY = pointer.x * 0.6 + t * 0.1;
-      const targetRotX = -pointer.y * 0.38 + progress * 0.7;
-      groupRef.current.rotation.y += (targetRotY - groupRef.current.rotation.y) * Math.min(dt * 3, 1);
-      groupRef.current.rotation.x += (targetRotX - groupRef.current.rotation.x) * Math.min(dt * 3, 1);
-      groupRef.current.position.y = Math.sin(t * 0.9) * 0.14 - progress * 0.55;
-      const sc = Math.max(0.68, 1 - progress * 0.26);
-      groupRef.current.scale.setScalar(sc);
+      const targetRotY = pointer.x * 0.42;
+      const targetRotX = -pointer.y * 0.28;
+      groupRef.current.rotation.y += (targetRotY - groupRef.current.rotation.y) * Math.min(dt * 4, 1);
+      groupRef.current.rotation.x += (targetRotX - groupRef.current.rotation.x) * Math.min(dt * 4, 1);
+      groupRef.current.position.y = Math.sin(t * 0.9) * 0.1;
     }
 
-    if (wireRef.current) {
-      wireRef.current.rotation.y = -t * 0.22;
-      wireRef.current.rotation.z = t * 0.14;
-    }
     if (ringARef.current) {
-      ringARef.current.rotation.z = t * 0.26;
-      ringARef.current.rotation.x = 1.12 + Math.sin(t * 0.45) * 0.16;
+      ringARef.current.rotation.z = t * 0.28;
+      ringARef.current.rotation.x = 1.05 + Math.sin(t * 0.45) * 0.12;
     }
     if (ringBRef.current) {
-      ringBRef.current.rotation.z = -t * 0.21;
-      ringBRef.current.rotation.y = 0.7 + Math.cos(t * 0.38) * 0.14;
+      ringBRef.current.rotation.z = -t * 0.22;
+      ringBRef.current.rotation.y = 0.65 + Math.cos(t * 0.4) * 0.14;
     }
     if (ringCRef.current) {
-      ringCRef.current.rotation.x = t * 0.12;
-      ringCRef.current.rotation.y = -t * 0.16;
+      ringCRef.current.rotation.x = t * 0.14;
+      ringCRef.current.rotation.y = -t * 0.18;
     }
-    if (beadRef.current) {
-      const a = t * 1.25;
-      beadRef.current.position.set(Math.cos(a) * 2.25, Math.sin(a) * 2.25, 0);
+    if (beadARef.current) {
+      const a = t * 1.1;
+      beadARef.current.position.set(Math.cos(a) * 2.1, Math.sin(a) * 2.1, 0);
+    }
+    if (beadBRef.current) {
+      const b = -t * 0.85 + Math.PI;
+      beadBRef.current.position.set(Math.cos(b) * 2.52, Math.sin(b) * 2.52, 0);
     }
   });
 
+  const radial = isMobile ? 48 : 96;
+
   return (
     <group ref={groupRef}>
-      {/* Main Iridescent Liquid-Glass Sphere */}
-      <mesh ref={blobRef} geometry={geometry}>
-        <meshPhysicalMaterial
-          color="#C4B5FD"
-          roughness={0.07}
-          metalness={0.18}
-          transmission={isMobile ? 0.45 : 0.78}
-          thickness={1.6}
-          ior={1.42}
-          iridescence={1}
-          iridescenceIOR={1.38}
-          clearcoat={1}
-          clearcoatRoughness={0.04}
-          emissive="#4C1D95"
-          emissiveIntensity={0.28}
-        />
-      </mesh>
-
-      {/* Delicate floating outer wireframe cage */}
-      <mesh ref={wireRef}>
-        <icosahedronGeometry args={[1.92, 1]} />
-        <meshStandardMaterial
-          color="#22E58A"
-          emissive="#8B5CF6"
-          emissiveIntensity={0.85}
-          wireframe
-          transparent
-          opacity={0.22}
-        />
-      </mesh>
-
-      {/* Primary luminous orbital ring with traveling spark bead */}
+      {/* Golden orbital swoosh ring */}
       <group ref={ringARef}>
         <mesh>
-          <torusGeometry args={[2.25, 0.017, 14, isMobile ? 64 : 120]} />
+          <torusGeometry args={[2.1, 0.022, 12, radial]} />
           <meshStandardMaterial
-            color="#FFFFFF"
+            color="#E6B85C"
             emissive="#E6B85C"
-            emissiveIntensity={1.55}
+            emissiveIntensity={1.2}
+            metalness={0.85}
+            roughness={0.2}
+          />
+        </mesh>
+        <mesh ref={beadARef}>
+          <sphereGeometry args={[0.068, 12, 12]} />
+          <meshBasicMaterial color="#FFF6DC" />
+        </mesh>
+      </group>
+
+      {/* Electric violet tilted ring */}
+      <group ref={ringBRef}>
+        <mesh>
+          <torusGeometry args={[2.52, 0.016, 10, radial]} />
+          <meshStandardMaterial
+            color="#8B5CF6"
+            emissive="#8B5CF6"
+            emissiveIntensity={1.35}
+            metalness={0.7}
+            roughness={0.25}
             transparent
             opacity={0.82}
           />
         </mesh>
-        <mesh ref={beadRef}>
-          <sphereGeometry args={[0.072, 16, 16]} />
-          <meshStandardMaterial color="#FFFFFF" emissive="#22E58A" emissiveIntensity={3.0} />
-        </mesh>
+        {!isMobile && (
+          <mesh ref={beadBRef}>
+            <sphereGeometry args={[0.055, 12, 12]} />
+            <meshBasicMaterial color="#22E58A" />
+          </mesh>
+        )}
       </group>
 
-      {/* Secondary violet/mint orbital ring */}
-      <mesh ref={ringBRef}>
-        <torusGeometry args={[2.62, 0.012, 12, isMobile ? 56 : 110]} />
-        <meshStandardMaterial
-          color="#22E58A"
-          emissive="#22E58A"
-          emissiveIntensity={1.25}
-          transparent
-          opacity={0.55}
-        />
-      </mesh>
-
-      {/* Outer neon magenta accent ring */}
+      {/* Subtle outer magenta hairline ring */}
       {!isMobile && (
         <mesh ref={ringCRef}>
-          <torusGeometry args={[3.05, 0.008, 12, 120]} />
+          <torusGeometry args={[2.95, 0.009, 8, radial]} />
           <meshStandardMaterial
             color="#E11D8F"
             emissive="#E11D8F"
-            emissiveIntensity={1.4}
+            emissiveIntensity={1.15}
             transparent
-            opacity={0.45}
+            opacity={0.55}
           />
         </mesh>
       )}
@@ -186,28 +117,26 @@ function LiquidSculpture({ isMobile }: { isMobile: boolean }) {
   );
 }
 
-/** 3D Depth Starfield Particles drifting softly around the sculpture */
-function CosmicDust({ isMobile }: { isMobile: boolean }) {
+function SmoothParticles({ isMobile }: { isMobile: boolean }) {
   const ref = useRef<THREE.Points>(null);
-  const count = isMobile ? 160 : 420;
+  const count = isMobile ? 90 : 200;
 
   const geometry = useMemo(() => {
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
     const palette = [
-      new THREE.Color('#FFFFFF'),
-      new THREE.Color('#C4B5FD'),
-      new THREE.Color('#22E58A'),
       new THREE.Color('#E6B85C'),
+      new THREE.Color('#A78BFA'),
+      new THREE.Color('#22E58A'),
       new THREE.Color('#E11D8F'),
     ];
     for (let i = 0; i < count; i++) {
-      const r = 2.8 + seededRand(i * 4.3) * 6.5;
+      const r = 2.4 + seededRand(i * 4.3) * 3.8;
       const theta = seededRand(i * 7.9) * Math.PI * 2;
-      const y = (seededRand(i * 3.1) - 0.5) * 6.2;
+      const y = (seededRand(i * 3.1) - 0.5) * 4.2;
       pos[i * 3] = Math.cos(theta) * r;
       pos[i * 3 + 1] = y;
-      pos[i * 3 + 2] = Math.sin(theta) * r - 1.5;
+      pos[i * 3 + 2] = Math.sin(theta) * r - 1.2;
       const c = palette[i % palette.length];
       col[i * 3] = c.r;
       col[i * 3 + 1] = c.g;
@@ -223,18 +152,16 @@ function CosmicDust({ isMobile }: { isMobile: boolean }) {
 
   useFrame((state) => {
     if (!ref.current) return;
-    const t = state.clock.getElapsedTime();
-    ref.current.rotation.y = t * 0.045;
-    ref.current.rotation.x = Math.sin(t * 0.14) * 0.07;
+    ref.current.rotation.y = state.clock.getElapsedTime() * 0.05;
   });
 
   return (
     <points ref={ref} geometry={geometry}>
       <pointsMaterial
-        size={isMobile ? 0.056 : 0.05}
+        size={isMobile ? 0.055 : 0.048}
         vertexColors
         transparent
-        opacity={0.85}
+        opacity={0.78}
         depthWrite={false}
       />
     </points>
@@ -287,24 +214,19 @@ export function LiquidStageScene() {
 
   if (!mounted || !canWebGL) {
     return (
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2] flex items-center justify-center"
-      >
-        <div className="css-liquid-orb relative h-64 w-64 sm:h-80 sm:w-80 lg:h-[400px] lg:w-[400px]">
-          <div className="animate-slow-spin absolute -inset-8 rounded-full border border-white/45" />
-          <div className="animate-slow-spin-reverse absolute -inset-14 rounded-full border border-dashed border-[#22E58A]/50" />
-        </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+        <div className="animate-slow-spin h-72 w-72 rounded-full border border-[#E6B85C]/45 sm:h-96 sm:w-96" />
+        <div className="animate-slow-spin-reverse absolute h-80 w-80 rounded-full border border-dashed border-violet-400/40 sm:h-[430px] sm:w-[430px]" />
       </div>
     );
   }
 
   return (
     <WebGLGuard>
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Canvas
-          camera={{ position: [0, 0, 6.7], fov: 44 }}
-          dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+          camera={{ position: [0, 0, 6.9], fov: 42 }}
+          dpr={[1, 1.5]}
           gl={{
             antialias: !isMobile,
             alpha: true,
@@ -313,14 +235,11 @@ export function LiquidStageScene() {
           }}
           style={{ pointerEvents: 'none', background: 'transparent' }}
         >
-          <ambientLight intensity={1.0} color="#F3EEFF" />
-          <directionalLight position={[6, 6, 6]} intensity={2.6} color="#FFFFFF" />
-          <pointLight position={[-6, 2, 4]} intensity={3.2} color="#8B5CF6" />
-          <pointLight position={[5, -3, 3]} intensity={2.8} color="#22E58A" />
-          <pointLight position={[0, 4, -2]} intensity={2.2} color="#E11D8F" />
-          <pointLight position={[0, -4, 2]} intensity={2.0} color="#E6B85C" />
-          <LiquidSculpture isMobile={isMobile} />
-          <CosmicDust isMobile={isMobile} />
+          <ambientLight intensity={0.8} />
+          <pointLight position={[5, 5, 5]} intensity={2.2} color="#E6B85C" />
+          <pointLight position={[-5, -2, 4]} intensity={2.4} color="#8B5CF6" />
+          <SmoothOrbitalRings isMobile={isMobile} />
+          <SmoothParticles isMobile={isMobile} />
         </Canvas>
       </div>
     </WebGLGuard>

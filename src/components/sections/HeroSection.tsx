@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Play } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Play } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import { MagneticButton } from '@/components/ui/MagneticButton';
 import { VelocityMarquee } from '@/components/ui/VelocityMarquee';
@@ -33,13 +34,14 @@ function LiveKanpurClock() {
   useEffect(() => {
     const update = () => {
       try {
-        const formatted = new Intl.DateTimeFormat('en-IN', {
-          timeZone: 'Asia/Kolkata',
-          hour: '2-digit',
-          minute: '2-digit',
-          hour12: false,
-        }).format(new Date());
-        setTime(formatted);
+        setTime(
+          new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata',
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false,
+          }).format(new Date())
+        );
       } catch {
         setTime('IST');
       }
@@ -50,177 +52,145 @@ function LiveKanpurClock() {
   }, []);
 
   return (
-    <div className="hidden text-right sm:block">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#100B22]/55">
-        Kanpur Time
-      </p>
-      <p className="font-display text-lg font-extrabold tabular-nums text-[#100B22]">{time}</p>
-    </div>
+    <span className="tabular-nums text-white/80">
+      Kanpur • {time} IST
+    </span>
   );
 }
 
 /**
- * Awwwards-level Living 3D Portfolio Hero
- * Lilac-to-Cosmic-Violet Aurora Sky + Architectural Micro-Grid +
- * Real-time Vertex-Morphing Iridescent 3D Liquid Sculpture +
- * Dual Velocity-Reactive Kinetic Marquees!
+ * Clean, High-Fashion Asymmetric Obsidian Hero (60-120fps smooth!)
+ * - Left: Razor-legible monumental typography, magnetic CTAs, quick program jump tabs.
+ * - Right: Official Circular Jhankar Emblem floating inside smooth 3D orbital rings.
+ * - Zero text overlap, zero laggy CPU vertex morphing, zero jarring color clash!
  */
 export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[124svh] w-full flex-col justify-between overflow-x-clip text-[#100B22]"
+      className="micro-grid-dark relative flex min-h-[100svh] w-full flex-col justify-between overflow-x-clip bg-[#07060D] pt-28 text-[#F6F4FF]"
       style={{
-        background:
-          'linear-gradient(180deg, #B49DF8 0%, #CFC0FD 30%, #F1ECFF 52%, #2B176F 76%, #0D0724 91%, #07060D 100%)',
+        backgroundImage:
+          'radial-gradient(ellipse 60% 55% at 74% 42%, rgba(139,92,246,0.22), transparent 68%), radial-gradient(ellipse 46% 42% at 22% 28%, rgba(230,184,92,0.12), transparent 65%), radial-gradient(ellipse 45% 40% at 80% 80%, rgba(34,229,138,0.09), transparent 65%), linear-gradient(to right, rgba(196,181,253,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(196,181,253,0.05) 1px, transparent 1px)',
+        backgroundSize: 'auto, auto, auto, 36px 36px, 36px 36px',
       }}
     >
-      {/* Architectural micro-grid */}
-      <div
-        aria-hidden="true"
-        className="micro-grid-light pointer-events-none absolute inset-0 z-0 opacity-90"
-      />
-
-      {/* Animated drifting aurora blooms */}
-      <div
-        aria-hidden="true"
-        className="animate-aurora pointer-events-none absolute -left-24 top-[6%] z-0 h-[460px] w-[460px] rounded-full bg-white/55 blur-[110px]"
-      />
-      <div
-        aria-hidden="true"
-        className="animate-aurora-slow pointer-events-none absolute -right-24 top-[18%] z-0 h-[480px] w-[480px] rounded-full bg-fuchsia-400/35 blur-[120px]"
-      />
-      <div
-        aria-hidden="true"
-        className="animate-aurora pointer-events-none absolute bottom-[26%] left-1/3 z-0 h-[360px] w-[460px] rounded-full bg-emerald-300/25 blur-[120px]"
-      />
-
-      {/* Main Hero Viewport */}
-      <div className="relative flex min-h-[92svh] flex-col justify-between px-5 pb-12 pt-28 sm:px-8 lg:px-12">
-        {/* Living 3D Liquid-Glass Sculpture (with CSS morph fallback for Android!) */}
-        <LiquidStageScene />
-
-        {/* Top Meta Bar */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between pt-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#100B22]/12 bg-white/65 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#100B22] shadow-sm">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#22E58A] opacity-80" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#22E58A]" />
-            </span>
-            Admissions Open • Kanpur
-          </div>
-
-          <span className="hidden rounded-full border border-[#100B22]/10 bg-white/50 px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#100B22]/75 md:inline-block">
-            {SITE_CONFIG.tagline}
-          </span>
-        </div>
-
-        {/* Monumental Split-Weight Centered Headline */}
-        <div className="relative z-[1] mx-auto my-auto flex w-full max-w-7xl flex-col items-center justify-center text-center">
-          <motion.p
-            initial={{ y: 18 }}
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-5 pb-12 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-10">
+        {/* Left Editorial Column (100% legible, generous breathing room) */}
+        <div className="lg:col-span-7">
+          <motion.div
+            initial={{ y: 14 }}
             animate={{ y: 0 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-3 text-[11px] font-semibold uppercase tracking-[0.4em] text-[#2A166F]"
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.04] px-4 py-1.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-white/85"
           >
-            Official Studio Portfolio
-          </motion.p>
+            <span className="h-2 w-2 rounded-full bg-[#22E58A] shadow-[0_0_10px_#22E58A]" />
+            {SITE_CONFIG.locationShort} • Admissions Open
+          </motion.div>
 
           <motion.h1
-            initial={{ y: 28 }}
+            initial={{ y: 22 }}
             animate={{ y: 0 }}
-            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-[clamp(3.35rem,13.2vw,11.2rem)] uppercase leading-[0.84] tracking-[-0.045em] text-[#100B22] select-none"
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="font-display text-[clamp(2.9rem,6.8vw,5.8rem)] font-extrabold uppercase leading-[0.94] tracking-[-0.035em] text-[#F6F4FF]"
           >
-            <span className="font-light tracking-[-0.055em]">JHA</span>
-            <span className="font-extrabold">NKAR</span>
+            <span className="block font-light text-white/80">Feel The</span>
+            <span className="block text-gradient-aurora">Rhythm.</span>
+            <span className="mt-1 block font-serif-accent text-[1.08em] font-semibold italic normal-case tracking-normal text-white">
+              Live the Dance.
+            </span>
           </motion.h1>
 
           <motion.p
-            initial={{ y: 24 }}
+            initial={{ y: 18 }}
             animate={{ y: 0 }}
-            transition={{ duration: 0.9, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 font-display text-[clamp(1.1rem,2.6vw,2.2rem)] font-bold uppercase tracking-[0.16em] text-[#100B22]/90"
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 max-w-xl text-base leading-relaxed text-[#A8A1BE] sm:text-lg"
           >
-            Dance • <span className="text-stroke-dark">Zumba</span> • Gymnastics
+            Jhankar Dance Academy brings together Dance, Zumba, and Gymnastics in Kanpur — built
+            for confidence, energy, and bold self-expression.
           </motion.p>
-        </div>
 
-        {/* Bottom Hero Bar (Dribbble bio + live clock + magnetic CTAs) */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="max-w-sm">
-            <p className="text-sm font-semibold leading-relaxed text-[#100B22]/90 sm:text-base">
-              Feel the rhythm. Live the dance. Unleashing energy, confidence &amp; creative
-              expression.
-            </p>
-            <p className="mt-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#2A166F]/75">
-              {SITE_CONFIG.locationShort}, Uttar Pradesh
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <LiveKanpurClock />
+          {/* Clean Magnetic CTAs */}
+          <motion.div
+            initial={{ y: 18 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.65, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-9 flex flex-wrap items-center gap-4"
+          >
+            <MagneticButton
+              href="/#enquiry"
+              className="cta-sheen bg-[#22E58A] px-7 py-3.5 text-xs font-bold text-[#07060D] shadow-[0_14px_38px_-12px_rgba(34,229,138,0.5)] hover:bg-white"
+            >
+              Join The Academy
+              <ArrowUpRight className="h-4 w-4" />
+            </MagneticButton>
 
             <MagneticButton
               href="/#gallery"
-              className="border border-[#100B22]/18 bg-white/80 px-5 py-3 text-[11px] font-bold text-[#100B22] shadow-sm hover:bg-white"
+              className="border border-white/15 bg-white/[0.04] px-6 py-3.5 text-xs font-bold text-white hover:border-[#C4B5FD] hover:bg-white/[0.08]"
             >
-              <Play className="h-3.5 w-3.5 fill-current" />
+              <Play className="h-3.5 w-3.5 fill-current text-[#E6B85C]" />
               Watch Reels
             </MagneticButton>
+          </motion.div>
 
-            <MagneticButton
-              href="/#enquiry"
-              className="cta-sheen bg-[#100B22] px-6 py-3 text-[11px] font-bold text-white shadow-[0_18px_40px_-10px_rgba(16,12,34,0.65)] hover:bg-[#2A166F]"
-            >
-              Join Academy
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#22E58A] text-[#07060D]">
-                <ArrowUpRight className="h-3 w-3" />
-              </span>
-            </MagneticButton>
-
-            <a
-              href="#about"
-              aria-label="Scroll to next section"
-              className="hidden h-11 w-11 items-center justify-center rounded-full border border-[#100B22]/20 bg-white/65 text-[#100B22] transition hover:translate-y-1 sm:flex"
-            >
-              <ArrowDown className="h-4 w-4" />
+          {/* Sleek Quick Jump Tabs */}
+          <div className="mt-12 flex flex-wrap items-center gap-6 border-t border-white/10 pt-6 text-[11px] font-semibold uppercase tracking-[0.22em] text-white/55">
+            <a href="#classes" className="inline-flex items-center gap-1.5 transition hover:text-[#E6B85C]">
+              01 Dance <ArrowDownRight className="h-3.5 w-3.5" />
             </a>
+            <a href="#classes" className="inline-flex items-center gap-1.5 transition hover:text-[#22E58A]">
+              02 Zumba <ArrowDownRight className="h-3.5 w-3.5" />
+            </a>
+            <a href="#classes" className="inline-flex items-center gap-1.5 transition hover:text-[#C4B5FD]">
+              03 Gymnastics <ArrowDownRight className="h-3.5 w-3.5" />
+            </a>
+            <span className="ml-auto hidden sm:inline">
+              <LiveKanpurClock />
+            </span>
           </div>
+        </div>
+
+        {/* Right Dedicated 3D Orbital Stage framing the Official Circular Jhankar Emblem */}
+        <div className="relative flex aspect-square w-full max-w-[460px] items-center justify-center justify-self-center lg:col-span-5 lg:max-w-none">
+          <LiquidStageScene />
+
+          {/* Official Jhankar Emblem suspended at center of 3D rings */}
+          <motion.div
+            initial={{ scale: 0.92 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex h-36 w-36 items-center justify-center rounded-full p-2 ring-1 ring-[#E6B85C]/45 shadow-[0_0_70px_rgba(139,92,246,0.38)] sm:h-44 sm:w-44"
+          >
+            <div className="relative h-full w-full overflow-hidden rounded-full ring-2 ring-[#E6B85C]/70">
+              <Image
+                src="/images/jhankar-logo.png"
+                alt="Jhankar Dance Academy Official Emblem"
+                fill
+                priority
+                sizes="176px"
+                className="object-cover"
+              />
+            </div>
+          </motion.div>
         </div>
       </div>
 
-      {/* Cosmic Violet Transition Band + Dual Opposite Velocity Marquees */}
-      <div className="relative z-10 overflow-hidden px-5 pb-14 pt-20 text-center text-[#F6F4FF] sm:px-8">
-        <div
-          aria-hidden="true"
-          className="animate-aurora pointer-events-none absolute left-1/2 top-1/2 h-64 w-[640px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet-600/40 blur-[120px]"
+      {/* Smooth Velocity-Reactive Marquee Ribbon */}
+      <div className="relative z-10 space-y-3 border-y border-white/10 bg-[#0A0814]/80 py-5">
+        <VelocityMarquee
+          items={MARQUEE_TOP}
+          direction={1}
+          speed={0.65}
+          className="font-display text-2xl uppercase tracking-[0.14em] sm:text-4xl"
         />
-        <h2 className="relative z-10 font-display text-[clamp(2.25rem,5.6vw,4.8rem)] font-bold leading-[0.98] tracking-[-0.03em] text-[#F6F4FF]">
-          Movement made{' '}
-          <span className="font-serif-accent font-semibold italic text-gradient-aurora">
-            alive
-          </span>
-          <span className="text-[#22E58A]">.</span>
-        </h2>
-        <p className="relative z-10 mx-auto mt-3 max-w-md text-xs uppercase tracking-[0.28em] text-[#C4B5FD]/85">
-          Scroll to experience the energy
-        </p>
-
-        <div className="mt-16 space-y-4 border-y border-white/10 py-5">
-          <VelocityMarquee
-            items={MARQUEE_TOP}
-            direction={1}
-            speed={0.8}
-            className="font-display text-3xl uppercase tracking-[0.12em] sm:text-5xl"
-          />
-          <VelocityMarquee
-            items={MARQUEE_BOTTOM}
-            direction={-1}
-            speed={0.65}
-            className="font-display text-3xl uppercase tracking-[0.12em] sm:text-5xl"
-          />
-        </div>
+        <VelocityMarquee
+          items={MARQUEE_BOTTOM}
+          direction={-1}
+          speed={0.5}
+          className="font-display text-2xl uppercase tracking-[0.14em] sm:text-4xl"
+        />
       </div>
     </section>
   );

@@ -14,16 +14,12 @@ import { cn } from '@/lib/cn';
  * Switches smoothly from light frosted lilac over the hero sky to dark frosted glass on obsidian sections.
  */
 export function Navbar() {
-  const [onDarkSection, setOnDarkSection] = useState(false);
+  const [onDarkSection] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeHash, setActiveHash] = useState('#home');
 
   useEffect(() => {
     const onScroll = () => {
-      const hero = document.getElementById('home');
-      const heroThreshold = hero ? hero.offsetHeight * 0.58 : 380;
-      setOnDarkSection(window.scrollY > heroThreshold);
-
       const sectionIds = ['home', 'about', 'classes', 'gallery', 'instructors', 'contact'];
       let current = '#home';
       for (const id of sectionIds) {
