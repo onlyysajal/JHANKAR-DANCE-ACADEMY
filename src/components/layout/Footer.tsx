@@ -95,11 +95,10 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Giant Edge-to-Edge Portfolio Footer Wordmark (clean solid glyphs — zero intersecting stroke lines) */}
+        {/* Giant Edge-to-Edge Portfolio Footer Wordmark */}
         <div className="mt-16 overflow-hidden border-y border-white/10 py-6 text-center">
-          <p className="font-display text-[clamp(2.35rem,11vw,10.5rem)] uppercase leading-[0.88] tracking-[-0.04em] select-none">
-            <span className="font-light text-white/28">JHA</span>
-            <span className="font-extrabold text-gradient-aurora">NKAR</span>
+          <p className="font-display text-[clamp(2.4rem,10.5vw,9.5rem)] font-extrabold uppercase leading-[0.9] tracking-[0.06em] text-gradient-aurora select-none">
+            JHANKAR
           </p>
         </div>
 
